@@ -3,62 +3,226 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>For U AI - Myanmar Content Studio</title>
+  <title>For U AI - Premium Content Studio</title>
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Padauk:wght@400;700&display=swap" rel="stylesheet">
-  <style>body { font-family: 'Padauk', sans-serif; }</style>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Padauk:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    body { 
+      font-family: 'Padauk', 'Plus Jakarta Sans', sans-serif;
+      background-color: #0b0f17;
+    }
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #fef08a 0%, #f59e0b 50%, #d97706 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .gold-gradient-bg {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    }
+    .gold-gradient-bg:hover {
+      background: linear-gradient(135deg, #fbbf24 0%, #b45309 100%);
+    }
+    .gold-border-card {
+      background: linear-gradient(180deg, rgba(30, 41, 59, 0.8) 0%, rgba(15, 23, 42, 0.9) 100%);
+      border: 1px solid rgba(245, 158, 11, 0.25);
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #f59e0b;
+    }
+  </style>
 </head>
-<body class="bg-slate-900 text-white min-h-screen p-4 flex flex-col items-center">
-  <div class="max-w-xl w-full bg-slate-800 p-6 rounded-2xl shadow-2xl border border-slate-700 mt-6">
-    <div class="text-center mb-6">
-      <h1 class="text-3xl font-bold text-amber-400">For U AI</h1>
-      <p class="text-slate-400 text-sm mt-1">မြန်မာ Content နှင့် Script များကို အလွယ်တကူ ဖန်တီးပါ</p>
+<body class="text-slate-100 min-h-screen flex flex-col justify-between selection:bg-amber-500 selection:text-slate-900">
+
+  <!-- Top Navigation Header -->
+  <header class="w-full border-b border-slate-800/80 bg-slate-950/60 backdrop-blur-md sticky top-0 z-50 px-4 py-3">
+    <div class="max-w-4xl mx-auto flex justify-between items-center">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl gold-gradient-bg flex items-center justify-center shadow-lg shadow-amber-500/20 text-slate-950 font-black text-xl">
+          ⚡
+        </div>
+        <div>
+          <span class="font-extrabold text-lg tracking-tight gold-gradient-text">For U AI</span>
+          <span class="hidden sm:inline-block text-[10px] bg-amber-500/10 text-amber-400 border border-amber-500/30 px-2 py-0.5 rounded-full ml-2 font-medium">CLOUD STUDIO</span>
+        </div>
+      </div>
+      
+      <div class="flex items-center gap-3">
+        <span class="text-xs text-slate-400 hidden sm:flex items-center gap-1">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Groq Engine Ready
+        </span>
+        <button onclick="toggleKeySettings()" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 px-3 py-1.5 rounded-lg border border-slate-700 transition flex items-center gap-1.5">
+          <i class="fa-solid fa-key text-amber-400"></i>
+          <span>API Key</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-2xl w-full mx-auto px-4 py-8 flex-grow">
+    
+    <!-- Hero Title Section -->
+    <div class="text-center mb-8">
+      <h1 class="text-4xl sm:text-5xl font-extrabold gold-gradient-text mb-3 tracking-tight">
+        မင်္ဂလာပါ
+      </h1>
+      <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-lg mx-auto">
+        မြန်မာ <span class="text-amber-400 font-semibold">Content</span>၊ <span class="text-amber-400 font-semibold">Video Script</span>၊ <span class="text-amber-400 font-semibold">Sales Copy</span> နှင့် <span class="text-amber-400 font-semibold">Story Recap</span> များကို AI ဖြင့် အချိန်တိုအတွင်း အလွယ်တကူ ဖန်တီးပါ။
+      </p>
     </div>
 
-    <div class="mb-4">
-      <label class="block text-xs text-slate-400 mb-1">Groq API Key</label>
-      <input type="password" id="apiKey" value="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" placeholder="gsk_..." class="w-full p-2.5 rounded-lg bg-slate-900 border border-slate-700 text-sm focus:outline-none focus:border-amber-400">
+    <!-- Main Feature Card -->
+    <div class="gold-border-card rounded-3xl p-6 sm:p-8 shadow-2xl backdrop-blur-xl relative overflow-hidden">
+      
+      <!-- Decorative Background Glow -->
+      <div class="absolute -top-24 -right-24 w-48 h-48 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+      
+      <div class="flex items-center justify-between mb-6 border-b border-slate-800 pb-4">
+        <div>
+          <span class="text-[10px] uppercase tracking-widest font-bold text-amber-500 block">PRO CREATOR EDITION</span>
+          <h2 class="text-xl font-bold text-white">AI Content Studio</h2>
+        </div>
+        <i class="fa-solid fa-wand-magic-sparkles text-amber-400 text-xl"></i>
+      </div>
+
+      <!-- Feature Bullet Points -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
+        <div class="bg-slate-900/60 border border-slate-800 p-2.5 rounded-xl flex items-center gap-2.5 text-xs text-slate-300">
+          <i class="fa-solid fa-bolt text-amber-400 text-sm"></i>
+          <span>အလွန်မြန်ဆန်သော Llama 3.3 Engine</span>
+        </div>
+        <div class="bg-slate-900/60 border border-slate-800 p-2.5 rounded-xl flex items-center gap-2.5 text-xs text-slate-300">
+          <i class="fa-solid fa-mobile-screen text-amber-400 text-sm"></i>
+          <span>Android, iOS & PC အကုန်ရ</span>
+        </div>
+        <div class="bg-slate-900/60 border border-slate-800 p-2.5 rounded-xl flex items-center gap-2.5 text-xs text-slate-300">
+          <i class="fa-solid fa-shield-halved text-emerald-400 text-sm"></i>
+          <span>100% Free Cloud Access</span>
+        </div>
+      </div>
+
+      <!-- Collapsible API Key Box -->
+      <div id="keyBox" class="mb-5 bg-slate-950/80 border border-slate-800 p-4 rounded-xl">
+        <div class="flex justify-between items-center mb-1.5">
+          <label class="text-xs text-amber-400 font-semibold flex items-center gap-1.5">
+            <i class="fa-solid fa-key"></i> Groq API Key
+          </label>
+          <span class="text-[10px] text-slate-500">Auto-configured</span>
+        </div>
+        <input type="password" id="apiKey" value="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" placeholder="gsk_..." class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-slate-200 focus:outline-none focus:border-amber-400 transition">
+      </div>
+
+      <!-- Content Type Selector -->
+      <div class="mb-5">
+        <label class="block text-xs font-semibold text-slate-300 mb-2">ဖန်တီးလိုသော အမျိုးအစား ရွေးပါ</label>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="typeSelector">
+          <button type="button" onclick="selectType('Facebook Post', this)" class="type-btn active p-2.5 rounded-xl border text-xs font-medium text-center transition bg-amber-500/10 border-amber-500 text-amber-400">
+            <i class="fa-brands fa-facebook text-base block mb-1"></i> FB Post
+          </button>
+          <button type="button" onclick="selectType('TikTok / Reels Video Script', this)" class="type-btn p-2.5 rounded-xl border border-slate-800 bg-slate-900/80 text-slate-400 hover:border-slate-700 text-xs font-medium text-center transition">
+            <i class="fa-solid fa-video text-base block mb-1"></i> Video Script
+          </button>
+          <button type="button" onclick="selectType('Sales Copy', this)" class="type-btn p-2.5 rounded-xl border border-slate-800 bg-slate-900/80 text-slate-400 hover:border-slate-700 text-xs font-medium text-center transition">
+            <i class="fa-solid fa-bullhorn text-base block mb-1"></i> Sales Copy
+          </button>
+          <button type="button" onclick="selectType('Story Recap', this)" class="type-btn p-2.5 rounded-xl border border-slate-800 bg-slate-900/80 text-slate-400 hover:border-slate-700 text-xs font-medium text-center transition">
+            <i class="fa-solid fa-film text-base block mb-1"></i> Story Recap
+          </button>
+        </div>
+        <input type="hidden" id="contentType" value="Facebook Post">
+      </div>
+
+      <!-- Topic Input Textarea -->
+      <div class="mb-6">
+        <label class="block text-xs font-semibold text-slate-300 mb-2">ရေးသားလိုသော အကြောင်းအရာ</label>
+        <textarea id="promptInput" rows="3" placeholder="ဥပမာ - စိန်လက်စွပ်အကြောင်း သို့မဟုတ် အသားအရေလှပစေမယ့် သဘာဝနည်းလမ်းများအကြောင်း..." class="w-full p-3.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-slate-100 placeholder-slate-600 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400/50 transition"></textarea>
+      </div>
+
+      <!-- Action Button -->
+      <button onclick="generateContent()" id="btnGenerate" class="w-full gold-gradient-bg text-slate-950 font-bold py-3.5 rounded-xl shadow-lg shadow-amber-500/25 transition duration-200 flex items-center justify-center gap-2 hover:opacity-95 active:scale-[0.99]">
+        <i class="fa-solid fa-wand-magic-sparkles text-slate-950"></i>
+        <span>Content ဖန်တီးမည်</span>
+      </button>
+
+      <!-- Output Section -->
+      <div class="mt-8 border-t border-slate-800/80 pt-6">
+        <div class="flex justify-between items-center mb-2">
+          <label class="text-xs font-bold text-amber-400 flex items-center gap-1.5">
+            <i class="fa-solid fa-robot"></i> AI ရလဒ်
+          </label>
+          <button id="copyBtn" onclick="copyOutput()" class="hidden text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 px-2.5 py-1 rounded-md border border-slate-700 transition items-center gap-1">
+            <i class="fa-regular fa-copy"></i> Copy
+          </button>
+        </div>
+        <div id="output" class="w-full min-h-[160px] p-4 rounded-xl bg-slate-950 border border-slate-800 text-sm whitespace-pre-wrap text-slate-200 leading-relaxed transition">
+          <span class="text-slate-600 italic">ရလဒ် ဤနေရာတွင် ပေါ်လာပါမည်...</span>
+        </div>
+      </div>
+
     </div>
 
-    <div class="mb-4">
-      <label class="block text-xs text-slate-400 mb-1">ဖန်တီးလိုသော အမျိုးအစား</label>
-      <select id="contentType" class="w-full p-2.5 rounded-lg bg-slate-900 border border-slate-700 text-sm focus:outline-none focus:border-amber-400">
-        <option value="Facebook Post">Facebook Post စာသား</option>
-        <option value="Video Script">Video Script (TikTok / Reels)</option>
-        <option value="Sales Copy">အရောင်းပို့စ် (Sales Copy)</option>
-        <option value="Story Recap">ရုပ်ရှင်/ဇာတ်လမ်း အကျဉ်းချုပ် Script</option>
-      </select>
+    <!-- Community & Support Links Section -->
+    <div class="mt-8 text-center space-y-3">
+      <a href="https://t.me" target="_blank" class="inline-flex items-center gap-2 text-xs font-medium text-amber-400 hover:text-amber-300 underline underline-offset-4 transition">
+        <i class="fa-brands fa-telegram text-sm"></i> Join Telegram Channel
+      </a>
+      <p class="text-[11px] text-slate-500">
+        Support or feedback? <a href="https://t.me" class="text-slate-400 hover:text-amber-400 underline">Message us on Telegram</a>
+      </p>
     </div>
 
-    <div class="mb-4">
-      <label class="block text-xs text-slate-400 mb-1">ရေးသားလိုသော အကြောင်းအရာ</label>
-      <textarea id="promptInput" rows="3" placeholder="ဥပမာ - အသားအရေလှပစေမယ့် သဘာဝနည်းလမ်းများအကြောင်း ရေးပေးပါ..." class="w-full p-3 rounded-lg bg-slate-900 border border-slate-700 text-sm focus:outline-none focus:border-amber-400"></textarea>
-    </div>
+  </main>
 
-    <button onclick="generateContent()" id="btnGenerate" class="w-full bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold py-3 rounded-lg transition duration-200">
-      Content ဖန်တီးမည် 
-    </button>
+  <!-- Footer -->
+  <footer class="w-full border-t border-slate-900 py-4 text-center text-xs text-slate-600">
+    © For U AI Studio • Powered by Groq Llama 3.3 Engine
+  </footer>
 
-    <div class="mt-6">
-      <label class="block text-xs text-slate-400 mb-1">AI ၏ ရလဒ်</label>
-      <div id="output" class="w-full min-h-[140px] p-4 rounded-lg bg-slate-900 border border-slate-700 text-sm whitespace-pre-wrap text-slate-200">ရလဒ် ဤနေရာတွင် ပေါ်လာပါမည်...</div>
-    </div>
-  </div>
-
+  <!-- Logic JavaScript -->
   <script>
+    function toggleKeySettings() {
+      const kb = document.getElementById('keyBox');
+      kb.classList.toggle('hidden');
+    }
+
+    function selectType(val, btn) {
+      document.getElementById('contentType').value = val;
+      document.querySelectorAll('.type-btn').forEach(b => {
+        b.className = "type-btn p-2.5 rounded-xl border border-slate-800 bg-slate-900/80 text-slate-400 hover:border-slate-700 text-xs font-medium text-center transition";
+      });
+      btn.className = "type-btn active p-2.5 rounded-xl border text-xs font-medium text-center transition bg-amber-500/10 border-amber-500 text-amber-400";
+    }
+
     async function generateContent() {
       const apiKey = document.getElementById('apiKey').value.trim();
       const type = document.getElementById('contentType').value;
       const topic = document.getElementById('promptInput').value.trim();
       const output = document.getElementById('output');
       const btn = document.getElementById('btnGenerate');
+      const copyBtn = document.getElementById('copyBtn');
 
       if (!apiKey) return alert("Groq API Key ထည့်သွင်းပေးပါ။");
       if (!topic) return alert("ရေးသားလိုသော အကြောင်းအရာကို ရိုက်ထည့်ပေးပါ။");
 
       btn.disabled = true;
-      btn.innerText = "ဖန်တီးနေပါသည်...";
-      output.innerText = "AI စဉ်းစားနေပါသည် ခဏစောင့်ပါ...";
+      btn.innerHTML = `<i class="fa-solid fa-spinner animate-spin"></i> <span>ဖန်တီးနေပါသည်...</span>`;
+      output.innerHTML = `<span class="text-amber-400 animate-pulse">AI စဉ်းစားနေပါသည် ခဏစောင့်ပါ...</span>`;
+      copyBtn.classList.add('hidden');
 
       const promptText = `သင်သည် ကျွမ်းကျင်သော မြန်မာ Digital Marketer နှင့် Content Creator ဖြစ်သည်။ အောက်ပါအကြောင်းအရာအတွက် ${type} တစ်ခုကို မြန်မာလို အတိအကျ၊ ဆွဲဆောင်မှုရှိစွာ၊ ဖတ်ရလွယ်ကူသော format ဖြင့် ရေးသားပေးပါ။\n\nအကြောင်းအရာ: ${topic}`;
 
@@ -82,15 +246,28 @@
 
         if (response.ok) {
           output.innerText = data.choices[0].message.content;
+          copyBtn.classList.remove('hidden');
+          copyBtn.classList.add('flex');
         } else {
-          output.innerText = "အမှားတစ်ခု ဖြစ်ပေါ်နေပါသည်။ API Key မှန်မမှန် သို့မဟုတ် Connection ပြန်စစ်ပေးပါ။";
+          output.innerText = "အမှားတစ်ခု ဖြစ်ပေါ်နေပါသည်။ API Key မှန်မမှန် သို့မဟုတ် Connection ပြန်စစ်ပေးပါ။\n" + (data.error ? data.error.message : '');
         }
       } catch (err) {
         output.innerText = "အမှားတစ်ခု ဖြစ်ပေါ်နေပါသည်။ လိုင်းချိတ်ဆက်မှု ပြန်စစ်ပေးပါ။";
       } finally {
         btn.disabled = false;
-        btn.innerText = "Content ဖန်တီးမည် ";
+        btn.innerHTML = `<i class="fa-solid fa-wand-magic-sparkles text-slate-950"></i> <span>Content ဖန်တီးမည်</span>`;
       }
+    }
+
+    function copyOutput() {
+      const outputText = document.getElementById('output').innerText;
+      navigator.clipboard.writeText(outputText).then(() => {
+        const copyBtn = document.getElementById('copyBtn');
+        copyBtn.innerHTML = `<i class="fa-solid fa-check text-emerald-400"></i> Copied!`;
+        setTimeout(() => {
+          copyBtn.innerHTML = `<i class="fa-regular fa-copy"></i> Copy`;
+        }, 2000);
+      });
     }
   </script>
 </body>
