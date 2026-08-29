@@ -62,13 +62,9 @@
       </div>
       
       <div class="flex items-center gap-3">
-        <span class="text-xs text-slate-400 hidden sm:flex items-center gap-1">
-          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Groq Engine Ready
+        <span class="text-xs text-slate-400 flex items-center gap-1">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Groq Engine Active
         </span>
-        <button onclick="toggleKeySettings()" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 px-3 py-1.5 rounded-lg border border-slate-700 transition flex items-center gap-1.5">
-          <i class="fa-solid fa-key text-amber-400"></i>
-          <span>API Key</span>
-        </button>
       </div>
     </div>
   </header>
@@ -82,7 +78,7 @@
         မင်္ဂလာပါ
       </h1>
       <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-lg mx-auto">
-        မြန်မာ <span class="text-amber-400 font-semibold">Content</span>၊ <span class="text-amber-400 font-semibold">Video Script</span>၊ <span class="text-amber-400 font-semibold">Sales Copy</span> နှင့် <span class="text-amber-400 font-semibold">Story Recap</span> များကို AI ဖြင့် အချိန်တိုအတွင်း အလွယ်တကူ ဖန်တီးပါ။
+        မြန်မာ <span class="text-amber-400 font-semibold">Content</span>၊ <span class="text-amber-400 font-semibold">Image Analysis</span> နှင့် <span class="text-amber-400 font-semibold">Sales Copy</span> များကို AI ဖြင့် အချိန်တိုအတွင်း အလွယ်တကူ ဖန်တီးပါ။
       </p>
     </div>
 
@@ -95,7 +91,7 @@
       <div class="flex items-center justify-between mb-6 border-b border-slate-800 pb-4">
         <div>
           <span class="text-[10px] uppercase tracking-widest font-bold text-amber-500 block">PRO CREATOR EDITION</span>
-          <h2 class="text-xl font-bold text-white">AI Content Studio</h2>
+          <h2 class="text-xl font-bold text-white">AI Content & Studio</h2>
         </div>
         <i class="fa-solid fa-wand-magic-sparkles text-amber-400 text-xl"></i>
       </div>
@@ -104,27 +100,16 @@
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
         <div class="bg-slate-900/60 border border-slate-800 p-2.5 rounded-xl flex items-center gap-2.5 text-xs text-slate-300">
           <i class="fa-solid fa-bolt text-amber-400 text-sm"></i>
-          <span>အလွန်မြန်ဆန်သော Llama 3.3 Engine</span>
+          <span>Llama Engine Support</span>
         </div>
         <div class="bg-slate-900/60 border border-slate-800 p-2.5 rounded-xl flex items-center gap-2.5 text-xs text-slate-300">
-          <i class="fa-solid fa-mobile-screen text-amber-400 text-sm"></i>
-          <span>Android, iOS & PC အကုန်ရ</span>
+          <i class="fa-solid fa-image text-amber-400 text-sm"></i>
+          <span>Image Upload & Overlay</span>
         </div>
         <div class="bg-slate-900/60 border border-slate-800 p-2.5 rounded-xl flex items-center gap-2.5 text-xs text-slate-300">
           <i class="fa-solid fa-shield-halved text-emerald-400 text-sm"></i>
-          <span>100% Free Cloud Access</span>
+          <span>Secured Access</span>
         </div>
-      </div>
-
-      <!-- Collapsible API Key Box -->
-      <div id="keyBox" class="mb-5 bg-slate-950/80 border border-slate-800 p-4 rounded-xl">
-        <div class="flex justify-between items-center mb-1.5">
-          <label class="text-xs text-amber-400 font-semibold flex items-center gap-1.5">
-            <i class="fa-solid fa-key"></i> Groq API Key
-          </label>
-          <span class="text-[10px] text-slate-500">Auto-configured</span>
-        </div>
-        <input type="password" id="apiKey" value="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" placeholder="gsk_..." class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-slate-200 focus:outline-none focus:border-amber-400 transition">
       </div>
 
       <!-- Content Type Selector -->
@@ -145,6 +130,38 @@
           </button>
         </div>
         <input type="hidden" id="contentType" value="Facebook Post">
+      </div>
+
+      <!-- Image Upload & Contact Overlay Input -->
+      <div class="mb-5">
+        <label class="block text-xs font-semibold text-slate-300 mb-2">ပုံတင်ရန် နှင့် Contact စာသား ထည့်ရန်</label>
+        <div class="flex flex-col gap-3">
+          <div class="flex items-center justify-center w-full">
+            <label for="imageInput" class="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed rounded-xl cursor-pointer bg-slate-950/50 border-slate-800 hover:border-amber-500/50 transition">
+              <div class="flex flex-col items-center justify-center pt-5 pb-6" id="uploadPlaceholder">
+                <i class="fa-solid fa-cloud-arrow-up text-2xl text-amber-400 mb-2"></i>
+                <p class="text-xs text-slate-400"><span class="font-semibold text-amber-400">Click to upload image</span></p>
+                <p class="text-[10px] text-slate-500 mt-1">PNG, JPG, WEBP</p>
+              </div>
+              <input id="imageInput" type="file" accept="image/*" class="hidden" onchange="previewAndProcessImage(event)" />
+            </label>
+          </div>
+          
+          <input type="text" id="contactOverlay" placeholder="ပုံပေါ်တွင် ထည့်လိုသော Contact (ဥပမာ- Ph: 09-12345678)" oninput="drawCanvas()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-slate-100 placeholder-slate-600 focus:outline-none focus:border-amber-400 transition">
+
+          <!-- Canvas Preview Section -->
+          <div id="canvasContainer" class="hidden flex flex-col items-center bg-slate-950 p-3 rounded-xl border border-slate-800">
+            <canvas id="imageCanvas" class="max-w-full h-auto rounded-lg shadow-md"></canvas>
+            <div class="flex justify-between w-full mt-2">
+              <button onclick="removeImage()" class="text-xs text-rose-400 hover:underline flex items-center gap-1">
+                <i class="fa-solid fa-trash"></i> ပုံဖျက်မည်
+              </button>
+              <a id="downloadImgBtn" download="edited-image.png" class="text-xs text-amber-400 hover:underline flex items-center gap-1">
+                <i class="fa-solid fa-download"></i> ပုံအား ဒေါင်းလုဒ်ရယူမည်
+              </a>
+            </div>
+          </div>
+        </div>
       </div>
 
       <!-- Topic Input Textarea -->
@@ -181,24 +198,22 @@
       <a href="https://t.me" target="_blank" class="inline-flex items-center gap-2 text-xs font-medium text-amber-400 hover:text-amber-300 underline underline-offset-4 transition">
         <i class="fa-brands fa-telegram text-sm"></i> Join Telegram Channel
       </a>
-      <p class="text-[11px] text-slate-500">
-        Support or feedback? <a href="https://t.me" class="text-slate-400 hover:text-amber-400 underline">Message us on Telegram</a>
-      </p>
     </div>
 
   </main>
 
   <!-- Footer -->
   <footer class="w-full border-t border-slate-900 py-4 text-center text-xs text-slate-600">
-    © For U AI Studio • Powered by Groq Llama 3.3 Engine
+    © For U AI Studio • Powered by Groq Llama Engine
   </footer>
 
   <!-- Logic JavaScript -->
   <script>
-    function toggleKeySettings() {
-      const kb = document.getElementById('keyBox');
-      kb.classList.toggle('hidden');
-    }
+    // Hidden Backend API Key
+    const SECRET_API_KEY = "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";
+    
+    let loadedImage = null;
+    let base64ImageForAI = null;
 
     function selectType(val, btn) {
       document.getElementById('contentType').value = val;
@@ -208,36 +223,123 @@
       btn.className = "type-btn active p-2.5 rounded-xl border text-xs font-medium text-center transition bg-amber-500/10 border-amber-500 text-amber-400";
     }
 
+    function previewAndProcessImage(event) {
+      const file = event.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          base64ImageForAI = e.target.result;
+          loadedImage = new Image();
+          loadedImage.onload = function() {
+            document.getElementById('canvasContainer').classList.remove('hidden');
+            drawCanvas();
+          };
+          loadedImage.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
+    function drawCanvas() {
+      if (!loadedImage) return;
+      const canvas = document.getElementById('imageCanvas');
+      const ctx = canvas.getContext('2d');
+      
+      canvas.width = loadedImage.width;
+      canvas.height = loadedImage.height;
+
+      // Draw original image
+      ctx.drawImage(loadedImage, 0, 0);
+
+      const contactText = document.getElementById('contactOverlay').value.trim();
+      if (contactText) {
+        const fontSize = Math.max(16, Math.floor(canvas.width / 25));
+        ctx.font = `bold ${fontSize}px Padauk, sans-serif`;
+        
+        const padding = fontSize;
+        const textWidth = ctx.measureText(contactText).width;
+        const rectWidth = textWidth + padding * 2;
+        const rectHeight = fontSize * 1.8;
+        const x = (canvas.width - rectWidth) / 2;
+        const y = canvas.height - rectHeight - (fontSize);
+
+        // Semi-transparent background overlay
+        ctx.fillStyle = 'rgba(11, 15, 23, 0.85)';
+        ctx.strokeStyle = '#f59e0b';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(x, y, rectWidth, rectHeight, 10);
+        ctx.fill();
+        ctx.stroke();
+
+        // Text
+        ctx.fillStyle = '#fef08a';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(contactText, canvas.width / 2, y + (rectHeight / 2));
+      }
+
+      const downloadBtn = document.getElementById('downloadImgBtn');
+      downloadBtn.href = canvas.toDataURL('image/png');
+    }
+
+    function removeImage() {
+      loadedImage = null;
+      base64ImageForAI = null;
+      document.getElementById('imageInput').value = '';
+      document.getElementById('canvasContainer').classList.add('hidden');
+    }
+
     async function generateContent() {
-      const apiKey = document.getElementById('apiKey').value.trim();
       const type = document.getElementById('contentType').value;
       const topic = document.getElementById('promptInput').value.trim();
+      const contactText = document.getElementById('contactOverlay').value.trim();
       const output = document.getElementById('output');
       const btn = document.getElementById('btnGenerate');
       const copyBtn = document.getElementById('copyBtn');
 
-      if (!apiKey) return alert("Groq API Key ထည့်သွင်းပေးပါ။");
-      if (!topic) return alert("ရေးသားလိုသော အကြောင်းအရာကို ရိုက်ထည့်ပေးပါ။");
+      if (!topic && !base64ImageForAI) return alert("အကြောင်းအရာ သို့မဟုတ် ပုံတစ်ခုခု ထည့်သွင်းပေးပါ။");
 
       btn.disabled = true;
       btn.innerHTML = `<i class="fa-solid fa-spinner animate-spin"></i> <span>ဖန်တီးနေပါသည်...</span>`;
       output.innerHTML = `<span class="text-amber-400 animate-pulse">AI စဉ်းစားနေပါသည် ခဏစောင့်ပါ...</span>`;
       copyBtn.classList.add('hidden');
 
-      const promptText = `သင်သည် ကျွမ်းကျင်သော မြန်မာ Digital Marketer နှင့် Content Creator ဖြစ်သည်။ အောက်ပါအကြောင်းအရာအတွက် ${type} တစ်ခုကို မြန်မာလို အတိအကျ၊ ဆွဲဆောင်မှုရှိစွာ၊ ဖတ်ရလွယ်ကူသော format ဖြင့် ရေးသားပေးပါ။\n\nအကြောင်းအရာ: ${topic}`;
+      let modelName = 'llama-3.3-70b-versatile';
+      let messagesPayload = [];
+
+      let fullPrompt = `သင်သည် ကျွမ်းကျင်သော မြန်မာ Digital Marketer နှင့် Content Creator ဖြစ်သည်။ အောက်ပါအကြောင်းအရာအတွက် ${type} တစ်ခုကို မြန်မာလို အတိအကျ၊ ဆွဲဆောင်မှုရှိစွာ ရေးသားပေးပါ။\n\nအကြောင်းအရာ: ${topic}`;
+      if (contactText) {
+        fullPrompt += `\n\nဆက်သွယ်ရန် အချက်အလက်: ${contactText}`;
+      }
+
+      if (base64ImageForAI) {
+        modelName = 'llama-3.2-11b-vision-preview';
+        messagesPayload = [
+          {
+            role: 'user',
+            content: [
+              { type: 'text', text: fullPrompt },
+              { type: 'image_url', image_url: { url: base64ImageForAI } }
+            ]
+          }
+        ];
+      } else {
+        messagesPayload = [
+          { role: 'user', content: fullPrompt }
+        ];
+      }
 
       try {
         const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
-            'Authorization': `Bearer ${apiKey}`
+            'Authorization': `Bearer ${SECRET_API_KEY}`
           },
           body: JSON.stringify({
-            model: 'llama-3.3-70b-versatile',
-            messages: [
-              { role: 'user', content: promptText }
-            ],
+            model: modelName,
+            messages: messagesPayload,
             temperature: 0.7
           })
         });
@@ -249,7 +351,7 @@
           copyBtn.classList.remove('hidden');
           copyBtn.classList.add('flex');
         } else {
-          output.innerText = "အမှားတစ်ခု ဖြစ်ပေါ်နေပါသည်။ API Key မှန်မမှန် သို့မဟုတ် Connection ပြန်စစ်ပေးပါ။\n" + (data.error ? data.error.message : '');
+          output.innerText = "အမှားတစ်ခု ဖြစ်ပေါ်နေပါသည်။ အချက်အလက်များ ပြန်စစ်ပေးပါ။\n" + (data.error ? data.error.message : '');
         }
       } catch (err) {
         output.innerText = "အမှားတစ်ခု ဖြစ်ပေါ်နေပါသည်။ လိုင်းချိတ်ဆက်မှု ပြန်စစ်ပေးပါ။";
