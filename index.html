@@ -53,7 +53,7 @@
     <div class="max-w-4xl mx-auto flex justify-between items-center">
       <div class="flex items-center gap-2.5">
         <div class="w-9 h-9 rounded-xl gold-gradient-bg flex items-center justify-center shadow-lg shadow-amber-500/20 text-slate-950 font-black text-xl">
-          ⚡
+          
         </div>
         <div>
           <span class="font-extrabold text-lg tracking-tight gold-gradient-text">For U AI</span>
@@ -204,7 +204,7 @@
 
   <!-- Footer -->
   <footer class="w-full border-t border-slate-900 py-4 text-center text-xs text-slate-600">
-    © For U AI Studio • Powered by Groq Llama Engine
+     For U AI Studio  Powered by Groq Llama Engine
   </footer>
 
   <!-- Logic JavaScript -->
@@ -268,7 +268,11 @@
         ctx.strokeStyle = '#f59e0b';
         ctx.lineWidth = 2;
         ctx.beginPath();
-        ctx.roundRect(x, y, rectWidth, rectHeight, 10);
+        if (ctx.roundRect) {
+          ctx.roundRect(x, y, rectWidth, rectHeight, 10);
+        } else {
+          ctx.rect(x, y, rectWidth, rectHeight);
+        }
         ctx.fill();
         ctx.stroke();
 
@@ -314,7 +318,8 @@
       }
 
       if (base64ImageForAI) {
-        modelName = 'llama-3.2-11b-vision-preview';
+        // Updated active Groq vision model
+        modelName = 'llama-3.2-90b-vision-preview';
         messagesPayload = [
           {
             role: 'user',
